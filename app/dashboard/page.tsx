@@ -19,5 +19,5 @@ export default async function DashboardPage() {
     .order("date", { ascending: false })
     .limit(7);
 
-  return <DashboardClient initialLogs={data ?? []} />;
+  return <DashboardClient initialLogs={data ?? []} userEmail={user.email} />;
 }
