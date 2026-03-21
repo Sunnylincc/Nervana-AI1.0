@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import AuthEntry from "@/components/AuthEntry";
 
 export default function Home() {
-  redirect("/auth/login");
+  return <AuthEntry />;
 }

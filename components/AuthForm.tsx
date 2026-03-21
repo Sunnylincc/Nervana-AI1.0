@@ -31,7 +31,6 @@ export default function AuthForm({ mode }: Props) {
 
     if (mode === "signup") {
       setMessage("Account created. Check your inbox if email confirmation is enabled, then sign in.");
-      router.push("/auth/login");
       return;
     }
 
