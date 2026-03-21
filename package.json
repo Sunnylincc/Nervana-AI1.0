@@ -10,9 +10,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "cf:build": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build",
-    "cf:preview": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:build": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
+    "cf:preview": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare preview",
+    "cf:deploy": "node scripts/ensure-opennext-config.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy",
     "validate:deploy": "node scripts/validate-deploy.mjs"
   },
   "dependencies": {
