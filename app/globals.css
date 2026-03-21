@@ -624,8 +624,21 @@ button {
 /* Pre-login experience */
 .prelogin-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f7fafc 0%, #dbe8ff 100%);
+  background: linear-gradient(135deg, #f0f5fc 0%, #dbe8ff 60%, #e0f2fe 100%);
   padding: 24px 40px 48px;
+  position: relative;
+}
+
+.prelogin-page > canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.prelogin-page > *:not(canvas) {
+  position: relative;
+  z-index: 1;
 }
 
 .prelogin-topbar {

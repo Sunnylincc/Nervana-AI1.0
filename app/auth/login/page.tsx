@@ -1,9 +1,11 @@
 import AuthForm from "@/components/AuthForm";
+import AnimatedBackground from "@/components/AnimatedBackground";
 import Link from "next/link";
 
 export default function LoginPage() {
   return (
     <main className="prelogin-page">
+      <AnimatedBackground />
       <header className="prelogin-topbar">
         <div className="prelogin-logo">Nervana AI</div>
         <nav className="prelogin-nav">
