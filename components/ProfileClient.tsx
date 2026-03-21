@@ -1,5 +1,12 @@
 "use client";
 
+const topNav = [
+  { label: "OVERVIEW", href: "/dashboard" },
+  { label: "ANALYSIS", href: "/medical-records" },
+  { label: "PATHWAY", href: "/health-pathway" },
+  { label: "DOCTOR TOOL", href: "/doctor-prep" },
+];
+
 export default function ProfileClient() {
   return (
     <div className="layout">
@@ -9,162 +16,214 @@ export default function ProfileClient() {
           <h3>Nervana AI</h3>
           <span className="sidebar-subtitle">Digital Sanctuary</span>
         </div>
+
+        {/* Doctor profile at top */}
+        <div className="pf-sidebar-doctor-top">
+          <div className="pf-sidebar-avatar">🧑‍⚕️</div>
+          <div>
+            <strong>Dr. Aris</strong>
+            <p className="doctor-role">Senior Neurologist</p>
+          </div>
+        </div>
+
         <nav className="sidebar-nav">
           <a className="nav-item" href="/dashboard">
-            <span className="nav-icon">⊞</span> Dashboard
+            <span className="nav-icon">✧</span> Wellness
           </a>
           <a className="nav-item" href="/medical-records">
-            <span className="nav-icon">📋</span> Medical Records
-          </a>
-          <a className="nav-item" href="/health-pathway">
-            <span className="nav-icon">✧</span> Health Pathway
+            <span className="nav-icon">🧠</span> Brain Vitals
           </a>
           <a className="nav-item" href="/doctor-prep">
-            <span className="nav-icon">📄</span> Doctor Prep
+            <span className="nav-icon">➕</span> Providers
+          </a>
+          <a className="nav-item" href="/health-pathway">
+            <span className="nav-icon">📊</span> Insights
           </a>
           <a className="nav-item active" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </a>
+        </nav>
+
+        <div className="pf-sidebar-bottom">
+          <button className="pf-new-assessment-btn">+ New Assessment</button>
           <a className="nav-item" href="/settings">
             <span className="nav-icon">⚙</span> Settings
           </a>
-        </nav>
-        <div className="sidebar-doctor">
-          <div className="doctor-avatar">AT</div>
-          <div>
-            <strong>Dr. Aris Thorne</strong>
-            <p className="doctor-role">Lead Facilitator</p>
-          </div>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">❓</span> Support
+          </a>
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="pf-content-area">
+        {/* Top Bar */}
         <header className="mr-topbar">
-          <h2 className="pf-page-title">Profile</h2>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700, color: "var(--primary)" }}>
+              Nervana AI
+            </h3>
+          </div>
           <div className="mr-topbar-actions">
+            <nav className="mr-tabs">
+              <a href="/dashboard" className="mr-tab">Wellness</a>
+              <a href="/medical-records" className="mr-tab">Brain Vitals</a>
+              <a href="/doctor-prep" className="mr-tab">Providers</a>
+              <a href="/profile" className="mr-tab mr-tab--active">Profile</a>
+            </nav>
             <button className="mr-icon-btn">🔔</button>
-            <button className="mr-icon-btn">❓</button>
+            <button className="mr-icon-btn">⚙</button>
+            <div className="pf-topbar-avatar">AT</div>
           </div>
         </header>
 
         <div className="pf-body">
-          {/* Profile Header */}
-          <div className="pf-header-card">
-            <div className="pf-avatar-large">NX</div>
-            <div className="pf-header-info">
-              <h2 className="pf-name">Patient NX-9021</h2>
-              <p className="pf-member-since">Member since October 2023</p>
-              <div className="pf-tags">
-                <span className="pf-tag">Neuro-Longevity Program</span>
-                <span className="pf-tag pf-tag--accent">Active Pathway</span>
+          {/* Top Row: Profile Card + Patient Vitality */}
+          <div className="pf-top-row">
+            {/* Profile Card */}
+            <div className="pf-profile-card">
+              <div className="pf-profile-photo">
+                <div className="pf-photo-placeholder">AT</div>
+                <span className="pf-verified-badge">✓ Verified</span>
+              </div>
+              <div className="pf-profile-info">
+                <h2 className="pf-name">Aris Thorne</h2>
+                <div className="pf-health-status">
+                  <span className="pf-status-icon">🧠</span>
+                  <span>Brain Health Status: <strong>Optimized</strong></span>
+                </div>
+                <p className="pf-member-since">Nervana Member since 2022</p>
+                <div className="pf-profile-actions">
+                  <button className="pf-btn-primary">Edit Profile</button>
+                  <button className="pf-btn-outlined">Share Records</button>
+                </div>
+              </div>
+            </div>
+
+            {/* Patient Vitality */}
+            <div className="pf-vitality-card">
+              <h3 className="pf-vitality-title">Patient Vitality</h3>
+              <div className="pf-vitality-row">
+                <span className="pf-vitality-label">AGE</span>
+                <span className="pf-vitality-value">34</span>
+              </div>
+              <div className="pf-vitality-row">
+                <span className="pf-vitality-label">GENDER</span>
+                <span className="pf-vitality-value">Male</span>
+              </div>
+              <div className="pf-vitality-goals">
+                <span className="pf-vitality-label">PRIMARY HEALTH GOALS</span>
+                <div className="pf-goal-pills">
+                  <span className="pf-goal-pill">Improve Sleep</span>
+                  <span className="pf-goal-pill">Lower BP</span>
+                  <span className="pf-goal-pill">Focus</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="pf-grid">
-            {/* Personal Information */}
-            <div className="pf-section-card">
-              <h3 className="pf-section-title">Personal Information</h3>
-              <div className="pf-field">
-                <label>Full Name</label>
-                <input type="text" defaultValue="Patient NX-9021" readOnly />
+          {/* Middle Row: Connected Health Records + Clinical Care Team */}
+          <div className="pf-mid-row">
+            {/* Connected Health Records */}
+            <div className="pf-records-section">
+              <div className="pf-section-header">
+                <h3 className="pf-section-heading">Connected Health Records</h3>
+                <button className="pf-add-provider-btn">
+                  <span>🔗</span> Add Provider
+                </button>
               </div>
-              <div className="pf-field">
-                <label>Email</label>
-                <input type="email" defaultValue="patient@nervana.health" readOnly />
-              </div>
-              <div className="pf-field-row">
-                <div className="pf-field">
-                  <label>Date of Birth</label>
-                  <input type="text" defaultValue="March 15, 1985" readOnly />
+
+              <div className="pf-provider-card">
+                <div className="pf-provider-icon pf-provider-icon--hospital">🏛</div>
+                <div className="pf-provider-info">
+                  <strong>Mercy Medical</strong>
+                  <p>Electronic Health Record (EHR)</p>
                 </div>
-                <div className="pf-field">
-                  <label>Blood Type</label>
-                  <input type="text" defaultValue="O+" readOnly />
+                <div className="pf-provider-status">
+                  <span className="pf-live-dot"></span>
+                  <div>
+                    <strong>Live Sync</strong>
+                    <p>Last updated: 2 hours ago</p>
+                  </div>
                 </div>
               </div>
-              <div className="pf-field">
-                <label>Primary Physician</label>
-                <input type="text" defaultValue="Dr. Aris Thorne" readOnly />
+
+              <div className="pf-provider-card">
+                <div className="pf-provider-icon pf-provider-icon--lab">🧬</div>
+                <div className="pf-provider-info">
+                  <strong>City Lab</strong>
+                  <p>Diagnostic Results</p>
+                </div>
+                <div className="pf-provider-status">
+                  <span className="pf-active-dot"></span>
+                  <div>
+                    <strong>Active</strong>
+                    <p>Last updated: Oct 24, 2023</p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Health Summary */}
-            <div className="pf-section-card">
-              <h3 className="pf-section-title">Health Summary</h3>
-              <div className="pf-stat-grid">
-                <div className="pf-stat">
-                  <span className="pf-stat-number">78</span>
-                  <span className="pf-stat-label">Overall Health</span>
+            {/* Clinical Care Team */}
+            <div className="pf-team-section">
+              <h3 className="pf-section-heading">Clinical Care Team</h3>
+
+              <div className="pf-team-card">
+                <div className="pf-team-avatar">SJ</div>
+                <div className="pf-team-info">
+                  <strong>Dr. Sarah Jenkins</strong>
+                  <p>Neurologist</p>
                 </div>
-                <div className="pf-stat">
-                  <span className="pf-stat-number">84</span>
-                  <span className="pf-stat-label">Neuro Index</span>
-                </div>
-                <div className="pf-stat">
-                  <span className="pf-stat-number">75%</span>
-                  <span className="pf-stat-label">Pathway Progress</span>
-                </div>
-                <div className="pf-stat">
-                  <span className="pf-stat-number">90</span>
-                  <span className="pf-stat-label">Adherence</span>
+                <div className="pf-team-actions">
+                  <button className="pf-team-btn">💬</button>
+                  <button className="pf-team-btn">📅</button>
                 </div>
               </div>
 
-              <h4 className="pf-sub-title">Connected Devices</h4>
-              <div className="pf-device">
-                <span className="pf-device-icon">⌚</span>
-                <div>
-                  <strong>Nervana Bio-Ring</strong>
-                  <p>Last synced: 2 hours ago</p>
+              <div className="pf-team-card">
+                <div className="pf-team-avatar pf-team-avatar--alt">MC</div>
+                <div className="pf-team-info">
+                  <strong>Dr. Marcus Chen</strong>
+                  <p>Primary Care</p>
                 </div>
-                <span className="pf-device-status">Connected</span>
+                <div className="pf-team-actions">
+                  <button className="pf-team-btn">💬</button>
+                  <button className="pf-team-btn">📅</button>
+                </div>
               </div>
-              <div className="pf-device">
-                <span className="pf-device-icon">📱</span>
-                <div>
-                  <strong>Health App Integration</strong>
-                  <p>Apple Health + Google Fit</p>
+            </div>
+          </div>
+
+          {/* Bottom: Account Settings & Security */}
+          <div className="pf-account-card">
+            <h3 className="pf-account-title">
+              <span style={{ marginRight: "8px" }}>👥</span>
+              Account Settings &amp; Security
+            </h3>
+
+            <div className="pf-account-grid">
+              <div className="pf-account-field">
+                <span className="pf-account-label">REGISTERED EMAIL</span>
+                <p className="pf-account-value">a.thorne@nervana.ai</p>
+                <button className="pf-link-btn">Change Email</button>
+              </div>
+              <div className="pf-account-field">
+                <span className="pf-account-label">SECURITY PASSWORD</span>
+                <p className="pf-account-value">••••••••••••</p>
+                <button className="pf-link-btn">Reset Password</button>
+              </div>
+              <div className="pf-account-field">
+                <span className="pf-account-label">TWO-FACTOR AUTH</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span className="pf-2fa-badge">ENABLED</span>
+                  <button className="pf-link-btn">Manage 2FA</button>
                 </div>
-                <span className="pf-device-status">Active</span>
               </div>
             </div>
 
-            {/* Emergency Contact */}
-            <div className="pf-section-card">
-              <h3 className="pf-section-title">Emergency Contact</h3>
-              <div className="pf-field">
-                <label>Contact Name</label>
-                <input type="text" defaultValue="Sarah M. (Spouse)" readOnly />
-              </div>
-              <div className="pf-field">
-                <label>Phone</label>
-                <input type="text" defaultValue="+1 (555) 234-5678" readOnly />
-              </div>
-              <div className="pf-field">
-                <label>Relationship</label>
-                <input type="text" defaultValue="Spouse" readOnly />
-              </div>
-            </div>
-
-            {/* Allergies & Conditions */}
-            <div className="pf-section-card">
-              <h3 className="pf-section-title">Allergies &amp; Conditions</h3>
-              <div className="pf-list-group">
-                <h4 className="pf-sub-title">Known Allergies</h4>
-                <div className="pf-pill-list">
-                  <span className="pf-pill pf-pill--warning">Penicillin</span>
-                  <span className="pf-pill">Sulfonamides</span>
-                </div>
-              </div>
-              <div className="pf-list-group">
-                <h4 className="pf-sub-title">Active Conditions</h4>
-                <div className="pf-pill-list">
-                  <span className="pf-pill">Mild Hypertension</span>
-                  <span className="pf-pill">Pre-diabetic (Managed)</span>
-                </div>
-              </div>
+            <div className="pf-account-footer">
+              <button className="pf-deactivate-btn">Deactivate Profile</button>
+              <button className="pf-save-btn">Save All Changes</button>
             </div>
           </div>
         </div>
