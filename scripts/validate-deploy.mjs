@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const requiredFiles = ["wrangler.jsonc", "next.config.mjs", "package.json"];
+const requiredFiles = ["wrangler.jsonc", "next.config.mjs", "open-next.config.ts", "package.json"];
 const requiredEnvVars = ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"];
 
 const missingFiles = requiredFiles.filter((file) => !existsSync(file));

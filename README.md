@@ -42,6 +42,7 @@ This app uses server-side rendering and authenticated server components, so depl
 - **Build command**: `npm run cf:build`
 - **Deploy command**: `npm run cf:deploy` (for CLI deploys)
 - **Node.js version**: `20`
+- **OpenNext config**: `open-next.config.ts` must exist in repo root (already included)
 
 ### Environment variables (set in Cloudflare dashboard)
 - `NEXT_PUBLIC_SUPABASE_URL`
