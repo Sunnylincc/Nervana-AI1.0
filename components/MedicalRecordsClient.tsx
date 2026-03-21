@@ -25,13 +25,13 @@ export default function MedicalRecordsClient() {
           <a className="nav-item" href="/health-pathway">
             <span className="nav-icon">✧</span> Health Pathway
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Doctor Prep
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/settings">
             <span className="nav-icon">⚙</span> Settings
           </a>
         </nav>
@@ -39,7 +39,7 @@ export default function MedicalRecordsClient() {
           <div className="doctor-avatar">AT</div>
           <div>
             <strong>Dr. Aris Thorne</strong>
-            <p className="doctor-role">Lead Facilitator</p>
+            <p className="doctor-role">Chief Medical Officer</p>
           </div>
         </div>
       </aside>

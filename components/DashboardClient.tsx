@@ -177,13 +177,13 @@ export default function DashboardClient() {
           <a className="nav-item" href="/health-pathway">
             <span className="nav-icon">✧</span> Health Pathway
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Doctor Prep
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/settings">
             <span className="nav-icon">⚙</span> Settings
           </a>
         </nav>
