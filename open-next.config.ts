@@ -1,5 +1,3 @@
-// OpenNext Cloudflare configuration.
-// Keeping an explicit config file avoids interactive prompts in CI builds.
-const config = {};
+import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-export default config;
+export default defineCloudflareConfig();
