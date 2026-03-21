@@ -118,7 +118,8 @@ button {
 .mr-tabs { display: flex; gap: 4px; }
 .mr-tab {
   background: none; color: var(--muted); font-size: 13px; font-weight: 600;
-  letter-spacing: 0.5px; padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer;
+  letter-spacing: 0.5px; padding: 8px 16px; border-radius: 6px; border: none;
+  cursor: pointer; text-decoration: none; display: inline-block;
 }
 .mr-tab--active { color: var(--text); border-bottom: 2px solid var(--text); }
 

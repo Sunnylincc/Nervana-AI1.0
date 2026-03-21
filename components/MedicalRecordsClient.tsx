@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
-type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
+const topNav = [
+  { label: "OVERVIEW", href: "/dashboard" },
+  { label: "ANALYSIS", href: "/medical-records" },
+  { label: "PATHWAY", href: "/health-pathway" },
+  { label: "DOCTOR TOOL", href: "/doctor-prep" },
+];
 
 export default function MedicalRecordsClient() {
-  const [activeTab, setActiveTab] = useState<Tab>("analysis");
 
   return (
     <div className="layout">
@@ -49,14 +51,14 @@ export default function MedicalRecordsClient() {
         {/* Top Bar */}
         <header className="mr-topbar">
           <nav className="mr-tabs">
-            {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
-              <button
-                key={tab}
-                className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
-                onClick={() => setActiveTab(tab)}
+            {topNav.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`mr-tab ${item.label === "ANALYSIS" ? "mr-tab--active" : ""}`}
               >
-                {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
-              </button>
+                {item.label}
+              </a>
             ))}
           </nav>
           <div className="mr-topbar-actions">

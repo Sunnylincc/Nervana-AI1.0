@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
-
-type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
+const topNav = [
+  { label: "OVERVIEW", href: "/dashboard" },
+  { label: "ANALYSIS", href: "/medical-records" },
+  { label: "PATHWAY", href: "/health-pathway" },
+  { label: "DOCTOR TOOL", href: "/doctor-prep" },
+];
 
 function PathwayCircle({ percent }: { percent: number }) {
   const size = 140;
@@ -35,7 +38,6 @@ function PathwayCircle({ percent }: { percent: number }) {
 }
 
 export default function HealthPathwayClient() {
-  const [activeTab, setActiveTab] = useState<Tab>("pathway");
 
   return (
     <div className="layout">
@@ -81,14 +83,14 @@ export default function HealthPathwayClient() {
           <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
             <h2 className="hp-page-title">Health<br />Pathway</h2>
             <nav className="mr-tabs">
-              {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
-                <button
-                  key={tab}
-                  className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
-                  onClick={() => setActiveTab(tab)}
+              {topNav.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={`mr-tab ${item.label === "PATHWAY" ? "mr-tab--active" : ""}`}
                 >
-                  {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
-                </button>
+                  {item.label}
+                </a>
               ))}
             </nav>
           </div>
