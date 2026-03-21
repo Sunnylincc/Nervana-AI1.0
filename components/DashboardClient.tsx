@@ -59,16 +59,30 @@ export default function DashboardClient({ initialLogs }: { initialLogs: DailyLog
   return (
     <div className="layout">
       <aside className="sidebar">
-        <h3>Nervana AI</h3>
-        <a className="nav-item active" href="/dashboard">
-          Dashboard
-        </a>
-        <a className="nav-item" href="#daily-log">
-          Daily Log
-        </a>
-        <a className="nav-item" href="#recommendations">
-          Recommendations
-        </a>
+        <div className="sidebar-brand">
+          <h3>Nervana AI</h3>
+          <span className="sidebar-subtitle">Digital Sanctuary</span>
+        </div>
+        <nav className="sidebar-nav">
+          <a className="nav-item active" href="/dashboard">
+            <span className="nav-icon">⊞</span> Dashboard
+          </a>
+          <a className="nav-item" href="/medical-records">
+            <span className="nav-icon">📋</span> Medical Records
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">✧</span> Health Pathway
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">📄</span> Doctor Prep
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">👤</span> Profile
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">⚙</span> Settings
+          </a>
+        </nav>
       </aside>
 
       <main className="main">
