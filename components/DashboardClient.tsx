@@ -1,156 +1,290 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { calculateScore, getRecommendations } from "@/lib/score";
-import { createSupabaseBrowserClient } from "@/lib/supabaseClient";
+import { useState } from "react";
 
-type DailyLog = {
-  id: string;
-  created_at: string;
-  date: string;
-  water_intake_liters: number;
-  sleep_hours: number;
-  exercise_minutes: number;
-  diet_notes: string;
+type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
+
+type MetricCard = {
+  icon: string;
+  iconBg: string;
+  label: string;
+  score: number;
+  bars: number[];
+  barColors: string[];
+  bottomLabel: string;
+  trend: string;
+  trendColor: string;
 };
 
-export default function DashboardClient({ initialLogs }: { initialLogs: DailyLog[] }) {
-  const [logs, setLogs] = useState(initialLogs);
-  const [form, setForm] = useState({
-    date: new Date().toISOString().slice(0, 10),
-    water_intake_liters: 0,
-    sleep_hours: 0,
-    exercise_minutes: 0,
-    diet_notes: ""
-  });
-
-  const latest = logs[0];
-  const score = latest ? calculateScore(latest) : 0;
-  const recommendations = latest ? getRecommendations(latest) : ["Add your first daily log."];
-
-  const chartData = useMemo(
-    () =>
-      [...logs]
-        .slice(0, 7)
-        .reverse()
-        .map((log) => ({ date: log.date.slice(5), score: calculateScore(log) })),
-    [logs]
-  );
-
-  async function saveLog(e: FormEvent) {
-    e.preventDefault();
-    const supabase = createSupabaseBrowserClient();
-    const payload = {
-      ...form,
-      water_intake_liters: Number(form.water_intake_liters),
-      sleep_hours: Number(form.sleep_hours),
-      exercise_minutes: Number(form.exercise_minutes)
-    };
-
-    const { data, error } = await supabase.from("daily_logs").insert([payload]).select("*").single();
-
-    if (!error && data) {
-      setLogs((prev) => [data as DailyLog, ...prev].slice(0, 7));
-      setForm((prev) => ({ ...prev, diet_notes: "" }));
-    }
+const metrics: MetricCard[] = [
+  {
+    icon: "🌙",
+    iconBg: "#0f172a",
+    label: "SLEEP SCORE",
+    score: 72,
+    bars: [40, 60, 55, 70, 50, 65, 55],
+    barColors: ["#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a"],
+    bottomLabel: "Sleep",
+    trend: "-4% vs last week",
+    trendColor: "#f59e0b"
+  },
+  {
+    icon: "⚡",
+    iconBg: "#0d9488",
+    label: "EXERCISE SCORE",
+    score: 65,
+    bars: [30, 45, 35, 50, 60, 70, 65],
+    barColors: ["#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488"],
+    bottomLabel: "Exercise",
+    trend: "+12% vs last week",
+    trendColor: "#16a34a"
+  },
+  {
+    icon: "💳",
+    iconBg: "#dc2626",
+    label: "CARDIO SCORE",
+    score: 85,
+    bars: [60, 55, 65, 70, 60, 75, 80, 70, 65, 45, 30],
+    barColors: [
+      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a",
+      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#fca5a5", "#fca5a5"
+    ],
+    bottomLabel: "Cardiometabolic",
+    trend: "Stable",
+    trendColor: "#6b7280"
+  },
+  {
+    icon: "🧠",
+    iconBg: "#2563eb",
+    label: "MOOD SCORE",
+    score: 60,
+    bars: [50, 55, 60, 65, 55, 50, 45],
+    barColors: ["#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a"],
+    bottomLabel: "Stress/Mood",
+    trend: "Declining",
+    trendColor: "#dc2626"
+  },
+  {
+    icon: "🍴",
+    iconBg: "#7c3aed",
+    label: "NUTRITION SCORE",
+    score: 75,
+    bars: [40, 50, 45, 60, 70, 55, 65],
+    barColors: ["#0d9488", "#0d9488", "#0d9488", "#7c3aed", "#7c3aed", "#0d9488", "#0d9488"],
+    bottomLabel: "Nutrition",
+    trend: "+2% vs last week",
+    trendColor: "#16a34a"
+  },
+  {
+    icon: "🔗",
+    iconBg: "#0f172a",
+    label: "ADHERENCE",
+    score: 90,
+    bars: [80, 85, 75, 90, 80, 85, 90, 85, 80, 90, 85],
+    barColors: [
+      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a",
+      "#0f172a", "#2563eb", "#2563eb", "#0f172a", "#0f172a", "#0f172a"
+    ],
+    bottomLabel: "Medication",
+    trend: "Perfect Adherence",
+    trendColor: "#16a34a"
   }
+];
+
+function MiniBarChart({ bars, barColors }: { bars: number[]; barColors: string[] }) {
+  const max = Math.max(...bars);
+  return (
+    <div className="db-mini-bars">
+      {bars.map((val, i) => (
+        <div
+          key={i}
+          className="db-mini-bar"
+          style={{
+            height: `${(val / max) * 48}px`,
+            background: barColors[i] || "#0f172a"
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CircleScore({
+  score,
+  label,
+  color,
+  size = 120
+}: {
+  score: number;
+  label: string;
+  color: string;
+  size?: number;
+}) {
+  const r = (size - 12) / 2;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference - (score / 100) * circumference;
+
+  return (
+    <div className="db-circle-score">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="#e5e7eb"
+          strokeWidth="8"
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </svg>
+      <div className="db-circle-inner">
+        <span className="db-circle-number">{score}</span>
+        <span className="db-circle-label">{label}</span>
+      </div>
+    </div>
+  );
+}
+
+export default function DashboardClient() {
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
 
   return (
     <div className="layout">
+      {/* Sidebar */}
       <aside className="sidebar">
-        <h3>Nervana AI</h3>
-        <a className="nav-item active" href="/dashboard">
-          Dashboard
-        </a>
-        <a className="nav-item" href="#daily-log">
-          Daily Log
-        </a>
-        <a className="nav-item" href="#recommendations">
-          Recommendations
-        </a>
+        <div className="sidebar-brand">
+          <h3>Nervana AI</h3>
+          <span className="sidebar-subtitle">Digital Sanctuary</span>
+        </div>
+        <nav className="sidebar-nav">
+          <a className="nav-item active" href="/dashboard">
+            <span className="nav-icon">⊞</span> Dashboard
+          </a>
+          <a className="nav-item" href="/medical-records">
+            <span className="nav-icon">📋</span> Medical Records
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">✧</span> Health Pathway
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">📄</span> Doctor Prep
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">👤</span> Profile
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">⚙</span> Settings
+          </a>
+        </nav>
+        <div className="sidebar-doctor">
+          <div className="doctor-avatar">AT</div>
+          <div>
+            <strong>Dr. Aris Thorne</strong>
+            <p className="doctor-role">CHIEF MEDICAL OFFICER</p>
+          </div>
+        </div>
       </aside>
 
-      <main className="main">
-        <h1>Health Dashboard</h1>
-        <div className="metric-grid">
-          <div className="card">
-            <strong>Water</strong>
-            <p>{latest?.water_intake_liters ?? 0} L</p>
-          </div>
-          <div className="card">
-            <strong>Sleep</strong>
-            <p>{latest?.sleep_hours ?? 0} hrs</p>
-          </div>
-          <div className="card">
-            <strong>Exercise</strong>
-            <p>{latest?.exercise_minutes ?? 0} min</p>
-          </div>
-          <div className="card">
-            <strong>Score</strong>
-            <p>{score}/100</p>
-          </div>
-        </div>
-
-        <div className="card" id="daily-log" style={{ marginBottom: 16 }}>
-          <h3>Daily Log Input</h3>
-          <form onSubmit={saveLog} className="form-grid">
-            <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
-            <input
-              type="number"
-              step="0.1"
-              placeholder="Water (L)"
-              value={form.water_intake_liters}
-              onChange={(e) => setForm({ ...form, water_intake_liters: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              step="0.1"
-              placeholder="Sleep (hours)"
-              value={form.sleep_hours}
-              onChange={(e) => setForm({ ...form, sleep_hours: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              placeholder="Exercise (minutes)"
-              value={form.exercise_minutes}
-              onChange={(e) => setForm({ ...form, exercise_minutes: Number(e.target.value) })}
-            />
-            <textarea
-              placeholder="Diet notes"
-              value={form.diet_notes}
-              onChange={(e) => setForm({ ...form, diet_notes: e.target.value })}
-              style={{ gridColumn: "1 / -1" }}
-            />
-            <button type="submit" style={{ width: 160 }}>
-              Save Daily Log
-            </button>
-          </form>
-        </div>
-
-        <div className="card" id="recommendations" style={{ marginBottom: 16 }}>
-          <h3>Recommendations</h3>
-          <ul>
-            {recommendations.map((tip) => (
-              <li key={tip}>{tip}</li>
+      {/* Main Content */}
+      <div className="db-content-area">
+        {/* Top Bar */}
+        <header className="mr-topbar">
+          <nav className="mr-tabs">
+            {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
+              <button
+                key={tab}
+                className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
+              </button>
             ))}
-          </ul>
-        </div>
+          </nav>
+          <div className="mr-topbar-actions">
+            <div className="mr-search">
+              <span className="mr-search-icon">🔍</span>
+              <input type="text" placeholder="Search patient data..." className="mr-search-input" />
+            </div>
+            <button className="mr-icon-btn">🔔</button>
+            <button className="mr-icon-btn">❓</button>
+            <div className="mr-avatar">N</div>
+          </div>
+        </header>
 
-        <div className="card">
-          <h3>Progress (Last 7 Days)</h3>
-          <div style={{ width: "100%", height: 260 }}>
-            <ResponsiveContainer>
-              <LineChart data={chartData}>
-                <XAxis dataKey="date" />
-                <YAxis domain={[0, 100]} />
-                <Tooltip />
-                <Line type="monotone" dataKey="score" stroke="#2563eb" strokeWidth={3} />
-              </LineChart>
-            </ResponsiveContainer>
+        {/* Body */}
+        <div className="db-body">
+          {/* Hero section */}
+          <div className="db-hero">
+            <div className="db-hero-text">
+              <h1 className="db-title">Patient Wellness<br />Landscape</h1>
+              <p className="db-subtitle">
+                Your holistic health architecture is evolving. Current analysis suggests a strong
+                neurological resilience with opportunities in restorative rest.
+              </p>
+            </div>
+            <div className="db-hero-scores">
+              <CircleScore score={78} label="OVERALL HEALTH" color="#0d9488" size={130} />
+              <CircleScore score={82} label="BRAIN HEALTH" color="#16a34a" size={130} />
+            </div>
+          </div>
+
+          {/* Metric cards grid */}
+          <div className="db-metrics-grid">
+            {metrics.map((m) => (
+              <div key={m.label} className="db-metric-card">
+                <div className="db-metric-header">
+                  <div className="db-metric-icon" style={{ background: m.iconBg }}>
+                    {m.icon}
+                  </div>
+                  <div className="db-metric-score-area">
+                    <span className="db-metric-score">{m.score}</span>
+                    <span className="db-metric-label">{m.label}</span>
+                  </div>
+                </div>
+                <MiniBarChart bars={m.bars} barColors={m.barColors} />
+                <div className="db-metric-footer">
+                  <span className="db-metric-bottom-label">{m.bottomLabel}</span>
+                  <span className="db-metric-trend" style={{ color: m.trendColor }}>
+                    {m.trend}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Top Priorities */}
+          <div className="db-priorities">
+            <h2 className="db-priorities-title">Top Priorities</h2>
+            <div className="db-priorities-grid">
+              <div className="db-priority-card">
+                <div className="db-priority-icon">🌙</div>
+                <div>
+                  <strong>Improve sleep duration</strong>
+                  <p>Your sleep score dropped 4% this week. Consider adjusting your evening routine and limiting screen time before bed.</p>
+                </div>
+              </div>
+              <div className="db-priority-card">
+                <div className="db-priority-icon">💓</div>
+                <div>
+                  <strong>Review blood pressure</strong>
+                  <p>Your systolic readings are trending slightly high. Schedule a follow-up with Dr. Thorne to review your current medication.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -12,12 +12,5 @@ export default async function DashboardPage() {
 
   if (!user) redirect("/auth/login");
 
-  const { data } = await supabase
-    .from("daily_logs")
-    .select("*")
-    .eq("user_id", user.id)
-    .order("date", { ascending: false })
-    .limit(7);
-
-  return <DashboardClient initialLogs={data ?? []} />;
+  return <DashboardClient />;
 }

@@ -299,10 +299,111 @@ button {
 .mr-milestone-content h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
 .mr-milestone-content p { margin: 0; font-size: 13px; color: var(--muted); }
 
+/* ── Dashboard Page ── */
+.db-content-area {
+  display: flex; flex-direction: column; min-height: 100vh; overflow-y: auto;
+}
+
+.db-body { padding: 32px; }
+
+.db-hero {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 32px; gap: 32px;
+}
+.db-hero-text { max-width: 500px; }
+.db-title {
+  font-size: 38px; font-weight: 700; line-height: 1.15; margin: 0 0 12px;
+  color: var(--text);
+}
+.db-subtitle {
+  color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0;
+}
+.db-hero-scores {
+  display: flex; gap: 16px; align-items: center; flex-shrink: 0;
+}
+
+/* Circle score */
+.db-circle-score {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.db-circle-inner {
+  position: absolute; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.db-circle-number { font-size: 32px; font-weight: 800; color: var(--text); }
+.db-circle-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--muted); text-align: center; max-width: 80px;
+}
+
+/* Metrics grid */
+.db-metrics-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  margin-bottom: 40px;
+}
+.db-metric-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.db-metric-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.db-metric-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff;
+}
+.db-metric-score-area {
+  text-align: right; display: flex; flex-direction: column; align-items: flex-end;
+}
+.db-metric-score { font-size: 32px; font-weight: 800; color: var(--text); line-height: 1; }
+.db-metric-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Mini bar chart */
+.db-mini-bars {
+  display: flex; align-items: flex-end; gap: 4px; height: 50px; margin-bottom: 12px;
+}
+.db-mini-bar {
+  flex: 1; min-width: 0; border-radius: 3px 3px 0 0;
+}
+
+.db-metric-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.db-metric-bottom-label { font-size: 13px; color: var(--muted); }
+.db-metric-trend {
+  font-size: 12px; font-weight: 600; padding: 3px 10px;
+  border-radius: 6px; background: #f0fdf4;
+}
+
+/* Priorities */
+.db-priorities { margin-bottom: 32px; }
+.db-priorities-title { font-size: 24px; font-weight: 700; margin: 0 0 20px; }
+.db-priorities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.db-priority-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; display: flex; gap: 16px;
+  align-items: flex-start;
+}
+.db-priority-icon {
+  width: 40px; height: 40px; border-radius: 10px; background: #f1f5f9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.db-priority-card strong { font-size: 15px; display: block; margin-bottom: 6px; }
+.db-priority-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
 @media (max-width: 1000px) {
   .layout { grid-template-columns: 1fr; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mr-body { grid-template-columns: 1fr; }
   .mr-lab-row { grid-template-columns: 1fr; }
   .mr-vitals-grid { grid-template-columns: 1fr; }
+  .db-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .db-hero { flex-direction: column; }
+  .db-priorities-grid { grid-template-columns: 1fr; }
 }
