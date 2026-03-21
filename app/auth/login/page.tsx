@@ -4,6 +4,13 @@ import Link from "next/link";
 export default function LoginPage() {
   return (
     <main className="prelogin-page">
+      <div className="bg-orbs" aria-hidden="true">
+        <div className="bg-orb bg-orb--1" />
+        <div className="bg-orb bg-orb--2" />
+        <div className="bg-orb bg-orb--3" />
+        <div className="bg-orb bg-orb--4" />
+        <div className="bg-orb bg-orb--5" />
+      </div>
       <header className="prelogin-topbar">
         <div className="prelogin-logo">Nervana AI</div>
         <nav className="prelogin-nav">
