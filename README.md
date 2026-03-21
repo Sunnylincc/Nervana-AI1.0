@@ -1,6 +1,6 @@
-# Nervana AI (MVP)
+# Nervana-AI
 
-A minimal healthcare dashboard MVP built with **Next.js** + **Supabase**, prepared for **Cloudflare Workers deployment using OpenNext**.
+A personalized brain health and wellness dashboard powered by medical records, evidence-based guidelines, and actionable coaching
 
 ## Features
 - Email/password authentication
@@ -47,6 +47,9 @@ This app uses server-side rendering and authenticated server components, so depl
 ### Environment variables (set in Cloudflare dashboard)
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+### CI non-interactive safety
+If `open-next.config.ts` is missing in CI, build scripts auto-create a minimal file before running OpenNext to avoid interactive prompts.
 
 ### Validate before deploy
 Run fail-fast validation locally:
