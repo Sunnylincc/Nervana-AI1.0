@@ -1,0 +1,251 @@
+"use client";
+
+import { useState } from "react";
+
+type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
+
+function PathwayCircle({ percent }: { percent: number }) {
+  const size = 140;
+  const r = (size - 14) / 2;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference - (percent / 100) * circumference;
+
+  return (
+    <div className="hp-circle">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <circle
+          cx={size / 2} cy={size / 2} r={r}
+          fill="none" stroke="#2a4a6b" strokeWidth="10"
+        />
+        <circle
+          cx={size / 2} cy={size / 2} r={r}
+          fill="none" stroke="#38B2AC" strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </svg>
+      <div className="hp-circle-inner">
+        <span className="hp-circle-number">{percent}%</span>
+        <span className="hp-circle-label">PATHWAY COMPLETION</span>
+      </div>
+    </div>
+  );
+}
+
+export default function HealthPathwayClient() {
+  const [activeTab, setActiveTab] = useState<Tab>("pathway");
+
+  return (
+    <div className="layout">
+      {/* Sidebar */}
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <h3>Nervana AI</h3>
+          <span className="sidebar-subtitle">DIGITAL SANCTUARY</span>
+        </div>
+        <nav className="sidebar-nav">
+          <a className="nav-item" href="/dashboard">
+            <span className="nav-icon">⊞</span> Dashboard
+          </a>
+          <a className="nav-item" href="/medical-records">
+            <span className="nav-icon">📋</span> Medical Records
+          </a>
+          <a className="nav-item active" href="/health-pathway">
+            <span className="nav-icon">✧</span> Health Pathway
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">📄</span> Doctor Prep
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">👤</span> Profile
+          </a>
+          <a className="nav-item" href="#">
+            <span className="nav-icon">⚙</span> Settings
+          </a>
+        </nav>
+        <div className="sidebar-doctor">
+          <div className="doctor-avatar">AT</div>
+          <div>
+            <strong>Dr. Aris Thorne</strong>
+            <p className="doctor-role">Lead Facilitator</p>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="hp-content-area">
+        {/* Top Bar */}
+        <header className="mr-topbar">
+          <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
+            <h2 className="hp-page-title">Health<br />Pathway</h2>
+            <nav className="mr-tabs">
+              {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
+                <button
+                  key={tab}
+                  className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
+                </button>
+              ))}
+            </nav>
+          </div>
+          <div className="mr-topbar-actions">
+            <div className="mr-search">
+              <span className="mr-search-icon">🔍</span>
+              <input type="text" placeholder="Search insights..." className="mr-search-input" />
+            </div>
+            <button className="mr-icon-btn">🔔</button>
+            <button className="mr-icon-btn">❓</button>
+          </div>
+        </header>
+
+        {/* Body */}
+        <div className="hp-body">
+          {/* Main Column */}
+          <div className="hp-main-col">
+            {/* Hero Section */}
+            <div className="hp-hero">
+              <div className="hp-hero-text">
+                <span className="hp-status-label">CURRENT STATUS: OPTIMIZED GROWTH</span>
+                <h1 className="hp-title">
+                  Your roadmap to <em>restorative</em> health.
+                </h1>
+                <p className="hp-description">
+                  We&apos;ve analyzed your clinical data and bio-rhythms. This pathway is a dynamic
+                  plan tailored to stabilize your core vitals while increasing daily vitality.
+                </p>
+              </div>
+              <div className="hp-hero-circle">
+                <PathwayCircle percent={75} />
+              </div>
+            </div>
+
+            {/* Active Focus Card */}
+            <div className="hp-focus-card">
+              <div className="hp-focus-header">
+                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  <span className="hp-badge-active">ACTIVE FOCUS</span>
+                  <span className="hp-week-label">Week 3 of 6</span>
+                </div>
+                <span className="hp-focus-icon">🍃</span>
+              </div>
+              <h2 className="hp-focus-title">Sleep Consistency</h2>
+              <p className="hp-focus-desc">
+                Stabilizing your circadian rhythm is the most significant lever for
+                lowering systemic inflammation markers.
+              </p>
+
+              {/* Action Items */}
+              <div className="hp-actions">
+                {/* Item 1 - Done */}
+                <div className="hp-action-item hp-action-item--done">
+                  <span className="hp-action-check hp-action-check--done">✓</span>
+                  <div className="hp-action-text">
+                    <strong>Blue light filter active by 8:00 PM</strong>
+                    <span>Reduces cortisol spike before rest</span>
+                  </div>
+                  <span className="hp-action-status hp-action-status--done">DONE</span>
+                </div>
+
+                {/* Item 2 - Log Activity */}
+                <div className="hp-action-item">
+                  <span className="hp-action-check">○</span>
+                  <div className="hp-action-text">
+                    <strong>Bedtime at 10 PM tonight.</strong>
+                    <span>Aiming for 8.5 hours of restorative rest</span>
+                  </div>
+                  <button className="hp-log-btn">LOG ACTIVITY</button>
+                </div>
+
+                {/* Item 3 - Pending */}
+                <div className="hp-action-item">
+                  <span className="hp-action-check">○</span>
+                  <div className="hp-action-text">
+                    <strong>Magnesium glycinate (200mg)</strong>
+                    <span>Recommended 30 mins before sleep</span>
+                  </div>
+                  <span className="hp-action-status">PENDING</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Next Strategic Steps */}
+            <div className="hp-strategic">
+              <h3 className="hp-strategic-title">
+                <span style={{ marginRight: "8px" }}>⇢</span> NEXT STRATEGIC STEPS
+              </h3>
+              <div className="hp-strategic-grid">
+                <div className="hp-strategic-item">
+                  <div className="hp-strategic-icon">🫀</div>
+                  <div>
+                    <strong>Cardiovascular Optimization</strong>
+                    <p>Begin guided zone-2 cardio training starting Week 5 to support BP reduction goals.</p>
+                  </div>
+                </div>
+                <div className="hp-strategic-item">
+                  <div className="hp-strategic-icon">🧪</div>
+                  <div>
+                    <strong>Metabolic Fine-Tuning</strong>
+                    <p>After stabilizing sleep, introduce intermittent fasting protocol to target HbA1c improvement.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="hp-side-col">
+            {/* Daily Nudges */}
+            <div className="hp-nudges-card">
+              <h3 className="hp-nudges-title">Daily Nudges</h3>
+
+              <div className="hp-nudge-item">
+                <p className="hp-nudge-text">&ldquo;Did you go for your walk today?&rdquo;</p>
+                <div className="hp-nudge-actions">
+                  <button className="hp-nudge-btn">YES,<br />COMPLETED</button>
+                  <button className="hp-nudge-btn hp-nudge-btn--secondary">REMIND<br />LATER</button>
+                </div>
+              </div>
+
+              <div className="hp-nudge-item">
+                <p className="hp-nudge-text">&ldquo;Hydration check: 1.5L reached?&rdquo;</p>
+                <div className="hp-nudge-actions">
+                  <button className="hp-nudge-btn">LOG INTAKE</button>
+                </div>
+              </div>
+            </div>
+
+            {/* Long-term Benchmarks */}
+            <div className="hp-benchmarks">
+              <h4 className="hp-benchmarks-label">LONG-TERM BENCHMARKS</h4>
+
+              <div className="hp-benchmark-item">
+                <span className="hp-benchmark-dot hp-benchmark-dot--primary"></span>
+                <div>
+                  <strong>Stabilize LDL Cholesterol</strong>
+                  <p>Target: &lt; 100 mg/dL by Q3</p>
+                  <span className="hp-benchmark-status hp-benchmark-status--ontrack">ON TRACK</span>
+                </div>
+              </div>
+
+              <div className="hp-benchmark-item">
+                <span className="hp-benchmark-dot hp-benchmark-dot--dark"></span>
+                <div>
+                  <strong>HbA1c Reduction</strong>
+                  <p>Target: 5.4% (Current: 5.8%)</p>
+                  <span className="hp-benchmark-status hp-benchmark-status--monitoring">MONITORING</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* FAB */}
+      <button className="hp-fab">+</button>
+    </div>
+  );
+}
