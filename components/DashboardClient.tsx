@@ -19,22 +19,22 @@ type MetricCard = {
 const metrics: MetricCard[] = [
   {
     icon: "🌙",
-    iconBg: "#0f172a",
+    iconBg: "#1A365D",
     label: "SLEEP SCORE",
     score: 72,
     bars: [40, 60, 55, 70, 50, 65, 55],
-    barColors: ["#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a"],
+    barColors: ["#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D"],
     bottomLabel: "Sleep",
     trend: "-4% vs last week",
     trendColor: "#f59e0b"
   },
   {
     icon: "⚡",
-    iconBg: "#0d9488",
+    iconBg: "#38B2AC",
     label: "EXERCISE SCORE",
     score: 65,
     bars: [30, 45, 35, 50, 60, 70, 65],
-    barColors: ["#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488", "#0d9488"],
+    barColors: ["#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC"],
     bottomLabel: "Exercise",
     trend: "+12% vs last week",
     trendColor: "#16a34a"
@@ -46,8 +46,8 @@ const metrics: MetricCard[] = [
     score: 85,
     bars: [60, 55, 65, 70, 60, 75, 80, 70, 65, 45, 30],
     barColors: [
-      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a",
-      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#fca5a5", "#fca5a5"
+      "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D",
+      "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#fca5a5", "#fca5a5"
     ],
     bottomLabel: "Cardiometabolic",
     trend: "Stable",
@@ -55,35 +55,35 @@ const metrics: MetricCard[] = [
   },
   {
     icon: "🧠",
-    iconBg: "#2563eb",
+    iconBg: "#1A365D",
     label: "MOOD SCORE",
     score: 60,
     bars: [50, 55, 60, 65, 55, 50, 45],
-    barColors: ["#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a"],
+    barColors: ["#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D"],
     bottomLabel: "Stress/Mood",
     trend: "Declining",
     trendColor: "#dc2626"
   },
   {
     icon: "🍴",
-    iconBg: "#7c3aed",
+    iconBg: "#38B2AC",
     label: "NUTRITION SCORE",
     score: 75,
     bars: [40, 50, 45, 60, 70, 55, 65],
-    barColors: ["#0d9488", "#0d9488", "#0d9488", "#7c3aed", "#7c3aed", "#0d9488", "#0d9488"],
+    barColors: ["#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC", "#38B2AC"],
     bottomLabel: "Nutrition",
     trend: "+2% vs last week",
     trendColor: "#16a34a"
   },
   {
     icon: "🔗",
-    iconBg: "#0f172a",
+    iconBg: "#1A365D",
     label: "ADHERENCE",
     score: 90,
     bars: [80, 85, 75, 90, 80, 85, 90, 85, 80, 90, 85],
     barColors: [
-      "#0f172a", "#0f172a", "#0f172a", "#0f172a", "#0f172a",
-      "#0f172a", "#2563eb", "#2563eb", "#0f172a", "#0f172a", "#0f172a"
+      "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D",
+      "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D", "#1A365D"
     ],
     bottomLabel: "Medication",
     trend: "Perfect Adherence",
@@ -101,7 +101,7 @@ function MiniBarChart({ bars, barColors }: { bars: number[]; barColors: string[]
           className="db-mini-bar"
           style={{
             height: `${(val / max) * 48}px`,
-            background: barColors[i] || "#0f172a"
+            background: barColors[i] || "#1A365D"
           }}
         />
       ))}
@@ -132,7 +132,7 @@ function CircleScore({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#e5e7eb"
+          stroke="#E2E8F0"
           strokeWidth="8"
         />
         <circle
@@ -174,7 +174,7 @@ export default function DashboardClient() {
           <a className="nav-item" href="/medical-records">
             <span className="nav-icon">📋</span> Medical Records
           </a>
-          <a className="nav-item" href="#">
+          <a className="nav-item" href="/health-pathway">
             <span className="nav-icon">✧</span> Health Pathway
           </a>
           <a className="nav-item" href="#">
@@ -191,7 +191,7 @@ export default function DashboardClient() {
           <div className="doctor-avatar">AT</div>
           <div>
             <strong>Dr. Aris Thorne</strong>
-            <p className="doctor-role">CHIEF MEDICAL OFFICER</p>
+            <p className="doctor-role">Lead Facilitator</p>
           </div>
         </div>
       </aside>
@@ -234,7 +234,7 @@ export default function DashboardClient() {
               </p>
             </div>
             <div className="db-hero-scores">
-              <CircleScore score={78} label="OVERALL HEALTH" color="#0d9488" size={130} />
+              <CircleScore score={78} label="OVERALL HEALTH" color="#38B2AC" size={130} />
               <CircleScore score={82} label="BRAIN HEALTH" color="#16a34a" size={130} />
             </div>
           </div>
