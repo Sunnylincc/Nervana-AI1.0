@@ -49,7 +49,7 @@ export default function LoginPage() {
       <section className="prelogin-grid" id="sanctuary">
         <article className="prelogin-feature prelogin-feature--wide">
           <h3>Unified Medical Insights</h3>
-          <p>Automatically synthesize lab reports, vital signs, and lifestyle data to highlight the key indicators that truly impact brain health.</p>
+          <p>Automatically sync and translate complex lab results into plain English, highlighting the markers that matter most for cognitive longevity.</p>
         </article>
         <article className="prelogin-feature prelogin-feature--accent">
           <h3>Privacy by Design</h3>
