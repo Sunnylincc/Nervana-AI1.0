@@ -51,6 +51,7 @@ This app uses server-side rendering and authenticated server components, so depl
 
 ### CI non-interactive safety
 If `open-next.config.ts` is missing in CI, build scripts auto-create a minimal file before running OpenNext to avoid interactive prompts.
+- `/dashboard` is explicitly forced dynamic (`force-dynamic`) so Next.js does not pre-render it at build time (it depends on request cookies + Supabase auth).
 
 ### Validate before deploy
 Run fail-fast validation locally:
