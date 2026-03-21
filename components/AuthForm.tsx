@@ -31,7 +31,6 @@ export default function AuthForm({ mode }: Props) {
 
     if (mode === "signup") {
       setMessage("Account created. Check your inbox if email confirmation is enabled, then sign in.");
-      router.push("/auth/login");
       return;
     }
 
@@ -40,15 +39,22 @@ export default function AuthForm({ mode }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="auth-wrap">
-      <h2>{mode === "login" ? "Login" : "Sign up"}</h2>
+    <form onSubmit={onSubmit} className="auth-panel">
+      <h2>{mode === "login" ? "Sign in to Nervana" : "Create your sanctuary"}</h2>
+      <p className="auth-form-subtitle">
+        {mode === "login" ? "Continue to your brain-health dashboard." : "Start your personalized health journey."}
+      </p>
+
       <label>Email</label>
       <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-      <label style={{ marginTop: 10, display: "block" }}>Password</label>
+
+      <label className="auth-label--spaced">Password</label>
       <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      <button type="submit" style={{ marginTop: 12 }}>
+
+      {error && <p className="auth-state auth-state--error">{error}</p>}
+      {message && <p className="auth-state auth-state--success">{message}</p>}
+
+      <button type="submit" className="auth-submit-btn">
         {mode === "login" ? "Sign in" : "Create account"}
       </button>
     </form>
