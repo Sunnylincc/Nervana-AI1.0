@@ -15,14 +15,27 @@ export default function AuthForm({ mode }: Props) {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const supabase = createSupabaseBrowserClient();
     setError("");
     setMessage("");
 
-    const result =
-      mode === "login"
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password });
+    let supabase;
+    try {
+      supabase = createSupabaseBrowserClient();
+    } catch (err) {
+      setError("Supabase is not configured. Check environment variables.");
+      return;
+    }
+
+    let result;
+    try {
+      result =
+        mode === "login"
+          ? await supabase.auth.signInWithPassword({ email, password })
+          : await supabase.auth.signUp({ email, password });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unexpected error.");
+      return;
+    }
 
     if (result.error) {
       setError(result.error.message);
