@@ -60,6 +60,12 @@ export default function HealthPathwayClient() {
           <Link className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Visit Prep
           </Link>
+          <Link className="nav-item" href="/journal">
+            <span className="nav-icon">📓</span> Journal
+          </Link>
+          <Link className="nav-item" href="/research">
+            <span className="nav-icon">📚</span> Research
+          </Link>
           <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </Link>

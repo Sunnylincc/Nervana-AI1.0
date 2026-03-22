@@ -63,7 +63,7 @@ const metrics: MetricCard[] = [
     trendColor: "#dc2626"
   },
   {
-    icon: "🍴",
+    icon: "🍎",
     iconBg: "#38B2AC",
     label: "NUTRITION SCORE",
     score: 75,
@@ -177,6 +177,12 @@ export default function DashboardClient() {
           <Link className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Visit Prep
           </Link>
+          <Link className="nav-item" href="/journal">
+            <span className="nav-icon">📓</span> Journal
+          </Link>
+          <Link className="nav-item" href="/research">
+            <span className="nav-icon">📚</span> Research
+          </Link>
           <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </Link>
@@ -255,22 +261,36 @@ export default function DashboardClient() {
             ))}
           </div>
 
-          {/* Top Priorities */}
+          {/* Top Priorities This Week */}
           <div className="db-priorities">
-            <h2 className="db-priorities-title">Top Priorities</h2>
+            <h2 className="db-priorities-title">Top Priorities This Week</h2>
             <div className="db-priorities-grid">
               <div className="db-priority-card">
                 <div className="db-priority-icon">🌙</div>
                 <div>
-                  <strong>Improve sleep duration</strong>
-                  <p>Your sleep score dropped 4% this week. Consider adjusting your evening routine and limiting screen time before bed.</p>
+                  <strong>Improve sleep consistency</strong>
+                  <p>Your sleep score dropped 4% this week. Aim for a consistent bedtime and wake time, and limit screen exposure 1 hour before bed.</p>
+                </div>
+              </div>
+              <div className="db-priority-card">
+                <div className="db-priority-icon">💊</div>
+                <div>
+                  <strong>Review medication timing</strong>
+                  <p>Optimizing when you take your medications can improve their effectiveness. Consider aligning Lisinopril with your morning routine.</p>
+                </div>
+              </div>
+              <div className="db-priority-card">
+                <div className="db-priority-icon">🏃</div>
+                <div>
+                  <strong>Increase aerobic activity</strong>
+                  <p>Your exercise score is trending up. Add 15 minutes of brisk walking or zone-2 cardio to maintain momentum and support BP reduction.</p>
                 </div>
               </div>
               <div className="db-priority-card">
                 <div className="db-priority-icon">💓</div>
                 <div>
                   <strong>Review blood pressure</strong>
-                  <p>Your systolic readings are trending slightly high. Schedule a follow-up with Dr. Thorne to review your current medication.</p>
+                  <p>Your systolic readings are trending slightly high. Schedule a follow-up with Dr. Thorne to discuss your current management plan.</p>
                 </div>
               </div>
             </div>
