@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AIAgent from "./AIAgent";
 
 export default function MedicalRecordsClient() {
 
@@ -30,6 +31,9 @@ export default function MedicalRecordsClient() {
           </Link>
           <Link className="nav-item" href="/research">
             <span className="nav-icon">📚</span> Research
+          </Link>
+          <Link className="nav-item" href="/dictionary">
+            <span className="nav-icon">📖</span> Dictionary
           </Link>
           <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
@@ -245,6 +249,7 @@ export default function MedicalRecordsClient() {
           </div>
         </div>
       </div>
+      <AIAgent />
     </div>
   );
 }
