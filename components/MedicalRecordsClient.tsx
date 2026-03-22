@@ -23,7 +23,7 @@ export default function MedicalRecordsClient() {
             <span className="nav-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="9" width="3" height="5.5" rx="0.5" opacity="0.5"/><rect x="5.5" y="6" width="3" height="8.5" rx="0.5" opacity="0.75"/><rect x="10.5" y="3" width="3" height="11.5" rx="0.5"/><path d="M2 8.5L7 5.5L12 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/></svg></span> Health Pathway
           </Link>
           <Link className="nav-item" href="/doctor-prep">
-            <span className="nav-icon">📄</span> Doctor Prep
+            <span className="nav-icon">📄</span> Visit Prep
           </Link>
           <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
@@ -49,7 +49,7 @@ export default function MedicalRecordsClient() {
             <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
             <Link className="mr-tab mr-tab--active" href="/medical-records">ANALYSIS</Link>
             <Link className="mr-tab" href="/health-pathway">PATHWAY</Link>
-            <Link className="mr-tab" href="/doctor-prep">DOCTOR TOOL</Link>
+            <Link className="mr-tab" href="/doctor-prep">CLINICIAN VIEW</Link>
           </nav>
           <div className="mr-topbar-actions">
             <div className="mr-search">
