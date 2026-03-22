@@ -2,10 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export async function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === "/auth/login" || request.nextUrl.pathname === "/auth/signup") {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
-
   let response = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -33,5 +29,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/health-pathway/:path*", "/auth/login", "/auth/signup"]
+  matcher: ["/dashboard/:path*", "/health-pathway/:path*", "/medical-records/:path*", "/doctor-prep/:path*", "/profile/:path*", "/settings/:path*", "/auth/login", "/auth/signup"]
 };

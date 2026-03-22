@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
-
-type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
+import Link from "next/link";
 
 export default function MedicalRecordsClient() {
-  const [activeTab, setActiveTab] = useState<Tab>("analysis");
 
   return (
     <div className="layout">
@@ -16,24 +13,24 @@ export default function MedicalRecordsClient() {
           <span className="sidebar-subtitle">Digital Sanctuary</span>
         </div>
         <nav className="sidebar-nav">
-          <a className="nav-item" href="/dashboard">
+          <Link className="nav-item" href="/dashboard">
             <span className="nav-icon">⊞</span> Dashboard
-          </a>
-          <a className="nav-item active" href="/medical-records">
+          </Link>
+          <Link className="nav-item active" href="/medical-records">
             <span className="nav-icon">📋</span> Medical Records
-          </a>
-          <a className="nav-item" href="/health-pathway">
-            <span className="nav-icon">✧</span> Health Pathway
-          </a>
-          <a className="nav-item" href="#">
+          </Link>
+          <Link className="nav-item" href="/health-pathway">
+            <span className="nav-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="9" width="3" height="5.5" rx="0.5" opacity="0.5"/><rect x="5.5" y="6" width="3" height="8.5" rx="0.5" opacity="0.75"/><rect x="10.5" y="3" width="3" height="11.5" rx="0.5"/><path d="M2 8.5L7 5.5L12 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/></svg></span> Health Pathway
+          </Link>
+          <Link className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Doctor Prep
-          </a>
-          <a className="nav-item" href="#">
+          </Link>
+          <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
-          </a>
-          <a className="nav-item" href="#">
-            <span className="nav-icon">⚙</span> Settings
-          </a>
+          </Link>
+          <Link className="nav-item" href="/settings">
+            <span className="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-2 4a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg></span> Settings
+          </Link>
         </nav>
         <div className="sidebar-doctor">
           <div className="doctor-avatar">AT</div>
@@ -49,15 +46,10 @@ export default function MedicalRecordsClient() {
         {/* Top Bar */}
         <header className="mr-topbar">
           <nav className="mr-tabs">
-            {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
-              <button
-                key={tab}
-                className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
-              </button>
-            ))}
+            <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
+            <Link className="mr-tab mr-tab--active" href="/medical-records">ANALYSIS</Link>
+            <Link className="mr-tab" href="/health-pathway">PATHWAY</Link>
+            <Link className="mr-tab" href="/doctor-prep">DOCTOR TOOL</Link>
           </nav>
           <div className="mr-topbar-actions">
             <div className="mr-search">
