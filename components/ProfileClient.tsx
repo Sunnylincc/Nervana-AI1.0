@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function ProfileClient() {
   const [name, setName] = useState("Alex Chen");
@@ -23,12 +24,12 @@ export default function ProfileClient() {
           <span className="sidebar-subtitle">Digital Sanctuary</span>
         </div>
         <nav className="sidebar-nav">
-          <a className="nav-item" href="/dashboard"><span className="nav-icon">⊞</span> Dashboard</a>
-          <a className="nav-item" href="/medical-records"><span className="nav-icon">📋</span> Medical Records</a>
-          <a className="nav-item" href="/health-pathway"><span className="nav-icon">✧</span> Health Pathway</a>
-          <a className="nav-item" href="/doctor-prep"><span className="nav-icon">📄</span> Doctor Prep</a>
-          <a className="nav-item active" href="/profile"><span className="nav-icon">👤</span> Profile</a>
-          <a className="nav-item" href="/settings"><span className="nav-icon">⚙</span> Settings</a>
+          <Link className="nav-item" href="/dashboard"><span className="nav-icon">⊞</span> Dashboard</Link>
+          <Link className="nav-item" href="/medical-records"><span className="nav-icon">📋</span> Medical Records</Link>
+          <Link className="nav-item" href="/health-pathway"><span className="nav-icon">✧</span> Health Pathway</Link>
+          <Link className="nav-item" href="/doctor-prep"><span className="nav-icon">📄</span> Doctor Prep</Link>
+          <Link className="nav-item active" href="/profile"><span className="nav-icon">👤</span> Profile</Link>
+          <Link className="nav-item" href="/settings"><span className="nav-icon">⚙</span> Settings</Link>
         </nav>
         <div className="sidebar-doctor">
           <div className="doctor-avatar">AT</div>

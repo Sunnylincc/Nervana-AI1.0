@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
 
@@ -46,24 +47,24 @@ export default function HealthPathwayClient() {
           <span className="sidebar-subtitle">DIGITAL SANCTUARY</span>
         </div>
         <nav className="sidebar-nav">
-          <a className="nav-item" href="/dashboard">
+          <Link className="nav-item" href="/dashboard">
             <span className="nav-icon">⊞</span> Dashboard
-          </a>
-          <a className="nav-item" href="/medical-records">
+          </Link>
+          <Link className="nav-item" href="/medical-records">
             <span className="nav-icon">📋</span> Medical Records
-          </a>
-          <a className="nav-item active" href="/health-pathway">
+          </Link>
+          <Link className="nav-item active" href="/health-pathway">
             <span className="nav-icon">✧</span> Health Pathway
-          </a>
-          <a className="nav-item" href="/doctor-prep">
+          </Link>
+          <Link className="nav-item" href="/doctor-prep">
             <span className="nav-icon">📄</span> Doctor Prep
-          </a>
-          <a className="nav-item" href="/profile">
+          </Link>
+          <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
-          </a>
-          <a className="nav-item" href="/settings">
+          </Link>
+          <Link className="nav-item" href="/settings">
             <span className="nav-icon">⚙</span> Settings
-          </a>
+          </Link>
         </nav>
         <div className="sidebar-doctor">
           <div className="doctor-avatar">AT</div>
