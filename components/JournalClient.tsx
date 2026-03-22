@@ -128,6 +128,7 @@ export default function JournalClient() {
           <Link className="nav-item" href="/health-pathway"><span className="nav-icon">{pathwayIconSvg}</span> Health Pathway</Link>
           <Link className="nav-item" href="/doctor-prep"><span className="nav-icon">📄</span> Visit Prep</Link>
           <Link className="nav-item active" href="/journal"><span className="nav-icon">📓</span> Journal</Link>
+          <Link className="nav-item" href="/health-dictionary"><span className="nav-icon">📖</span> Health Dictionary</Link>
           <Link className="nav-item" href="/profile"><span className="nav-icon">👤</span> Profile</Link>
           <Link className="nav-item" href="/settings"><span className="nav-icon">{settingsIconSvg}</span> Settings</Link>
         </nav>

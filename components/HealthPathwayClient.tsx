@@ -55,6 +55,7 @@ export default function HealthPathwayClient() {
             <span className="nav-icon">📄</span> Visit Prep
           </Link>
           <Link className="nav-item" href="/journal"><span className="nav-icon">📓</span> Journal</Link>
+          <Link className="nav-item" href="/health-dictionary"><span className="nav-icon">📖</span> Health Dictionary</Link>
           <Link className="nav-item" href="/profile">
             <span className="nav-icon">👤</span> Profile
           </Link>
