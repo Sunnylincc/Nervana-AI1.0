@@ -34,6 +34,11 @@ function PathwayCircle({ percent }: { percent: number }) {
 }
 
 export default function HealthPathwayClient() {
+  const [agentOpen, setAgentOpen] = useState(false);
+  const [selectedModel, setSelectedModel] = useState("Claude Sonnet");
+
+  const modelOptions = ["Claude Sonnet", "OpenAI GPT-4o", "OpenAI GPT-4.1 mini"];
+
   return (
     <div className="layout">
       {/* Sidebar */}
