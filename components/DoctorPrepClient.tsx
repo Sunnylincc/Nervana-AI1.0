@@ -1,0 +1,137 @@
+"use client";
+
+import { useState } from "react";
+
+const questions = [
+  { id: 1, text: "What do my recent lab results mean for my brain health?", checked: true },
+  { id: 2, text: "Should I adjust my current medications given the new blood pressure readings?", checked: true },
+  { id: 3, text: "What lifestyle changes would have the most impact on my cognitive score?", checked: false },
+  { id: 4, text: "How often should I schedule follow-up appointments?", checked: false },
+  { id: 5, text: "Are there any specialist referrals you'd recommend?", checked: false },
+];
+
+const recentMetrics = [
+  { label: "Blood Pressure", value: "118/78", status: "normal", note: "Stable this month" },
+  { label: "Cognitive Score", value: "84%", status: "good", note: "+3% since last visit" },
+  { label: "Sleep Quality", value: "7.4h avg", status: "normal", note: "Down from 7.9h" },
+  { label: "LDL Cholesterol", value: "112 mg/dL", status: "watch", note: "Borderline — monitor" },
+];
+
+export default function DoctorPrepClient() {
+  const [checklist, setChecklist] = useState(questions);
+  const [note, setNote] = useState("");
+
+  function toggleItem(id: number) {
+    setChecklist((prev) =>
+      prev.map((q) => (q.id === id ? { ...q, checked: !q.checked } : q))
+    );
+  }
+
+  return (
+    <div className="layout">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <h3>Nervana AI</h3>
+          <span className="sidebar-subtitle">Digital Sanctuary</span>
+        </div>
+        <nav className="sidebar-nav">
+          <a className="nav-item" href="/dashboard"><span className="nav-icon">⊞</span> Dashboard</a>
+          <a className="nav-item" href="/medical-records"><span className="nav-icon">📋</span> Medical Records</a>
+          <a className="nav-item" href="/health-pathway"><span className="nav-icon">✧</span> Health Pathway</a>
+          <a className="nav-item active" href="/doctor-prep"><span className="nav-icon">📄</span> Doctor Prep</a>
+          <a className="nav-item" href="/profile"><span className="nav-icon">👤</span> Profile</a>
+          <a className="nav-item" href="/settings"><span className="nav-icon">⚙</span> Settings</a>
+        </nav>
+        <div className="sidebar-doctor">
+          <div className="doctor-avatar">AT</div>
+          <div>
+            <strong>Dr. Aris Thorne</strong>
+            <p className="doctor-role">Lead Facilitator</p>
+          </div>
+        </div>
+      </aside>
+
+      <div className="mr-content-area">
+        <header className="mr-topbar">
+          <div style={{ padding: "0 4px" }}>
+            <h2 style={{ margin: 0, fontSize: 20, color: "#1f3a61" }}>Doctor Prep</h2>
+            <p style={{ margin: 0, fontSize: 13, color: "#6b7280" }}>Prepare for your next appointment</p>
+          </div>
+          <div className="mr-topbar-actions">
+            <button className="mr-icon-btn">🔔</button>
+            <div className="mr-avatar">N</div>
+          </div>
+        </header>
+
+        <div className="db-body" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+
+          {/* Next appointment banner */}
+          <div style={{ background: "#1f3a61", borderRadius: 16, padding: "20px 28px", color: "#fff", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div>
+              <p style={{ margin: "0 0 4px", fontSize: 12, opacity: 0.7, letterSpacing: 1 }}>NEXT APPOINTMENT</p>
+              <p style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Dr. Aris Thorne — Annual Brain Health Review</p>
+              <p style={{ margin: "4px 0 0", opacity: 0.8 }}>April 10, 2026 · 10:00 AM · In-person</p>
+            </div>
+            <div style={{ background: "rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 20px", fontSize: 14, fontWeight: 600 }}>
+              19 days away
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+            {/* Questions checklist */}
+            <div className="card">
+              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1f3a61" }}>Questions to Ask</h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {checklist.map((q) => (
+                  <label key={q.id} style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>
+                    <input
+                      type="checkbox"
+                      checked={q.checked}
+                      onChange={() => toggleItem(q.id)}
+                      style={{ width: 16, height: 16, marginTop: 2, accentColor: "#38B2AC" }}
+                    />
+                    <span style={{ fontSize: 14, color: q.checked ? "#6b7280" : "#1f3a61", textDecoration: q.checked ? "line-through" : "none" }}>
+                      {q.text}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Key metrics to share */}
+            <div className="card">
+              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1f3a61" }}>Key Metrics to Share</h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {recentMetrics.map((m) => (
+                  <div key={m.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "#f8fafc", borderRadius: 10, border: "1px solid #e5e7eb" }}>
+                    <div>
+                      <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: "#1f3a61" }}>{m.label}</p>
+                      <p style={{ margin: 0, fontSize: 12, color: "#6b7280" }}>{m.note}</p>
+                    </div>
+                    <div style={{ textAlign: "right" }}>
+                      <span style={{ fontSize: 16, fontWeight: 700, color: m.status === "watch" ? "#f59e0b" : m.status === "good" ? "#16a34a" : "#1f3a61" }}>
+                        {m.value}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Notes */}
+          <div className="card">
+            <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#1f3a61" }}>Pre-appointment Notes</h3>
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Add any symptoms, concerns, or observations to discuss with your doctor..."
+              style={{ width: "100%", minHeight: 100, resize: "vertical", fontSize: 14, color: "#374151", padding: "10px 12px", borderRadius: 10, border: "1px solid #e5e7eb", fontFamily: "inherit" }}
+            />
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}

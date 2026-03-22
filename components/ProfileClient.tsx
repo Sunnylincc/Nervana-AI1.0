@@ -1,0 +1,123 @@
+"use client";
+
+import { useState } from "react";
+
+export default function ProfileClient() {
+  const [name, setName] = useState("Alex Chen");
+  const [dob, setDob] = useState("1985-03-14");
+  const [phone, setPhone] = useState("+1 (555) 012-3456");
+  const [goal, setGoal] = useState("Optimise long-term cognitive health and reduce cardiovascular risk.");
+  const [saved, setSaved] = useState(false);
+
+  function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
+  }
+
+  return (
+    <div className="layout">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <h3>Nervana AI</h3>
+          <span className="sidebar-subtitle">Digital Sanctuary</span>
+        </div>
+        <nav className="sidebar-nav">
+          <a className="nav-item" href="/dashboard"><span className="nav-icon">⊞</span> Dashboard</a>
+          <a className="nav-item" href="/medical-records"><span className="nav-icon">📋</span> Medical Records</a>
+          <a className="nav-item" href="/health-pathway"><span className="nav-icon">✧</span> Health Pathway</a>
+          <a className="nav-item" href="/doctor-prep"><span className="nav-icon">📄</span> Doctor Prep</a>
+          <a className="nav-item active" href="/profile"><span className="nav-icon">👤</span> Profile</a>
+          <a className="nav-item" href="/settings"><span className="nav-icon">⚙</span> Settings</a>
+        </nav>
+        <div className="sidebar-doctor">
+          <div className="doctor-avatar">AT</div>
+          <div>
+            <strong>Dr. Aris Thorne</strong>
+            <p className="doctor-role">Lead Facilitator</p>
+          </div>
+        </div>
+      </aside>
+
+      <div className="mr-content-area">
+        <header className="mr-topbar">
+          <div style={{ padding: "0 4px" }}>
+            <h2 style={{ margin: 0, fontSize: 20, color: "#1f3a61" }}>Profile</h2>
+            <p style={{ margin: 0, fontSize: 13, color: "#6b7280" }}>Manage your personal information</p>
+          </div>
+          <div className="mr-topbar-actions">
+            <button className="mr-icon-btn">🔔</button>
+            <div className="mr-avatar">N</div>
+          </div>
+        </header>
+
+        <div className="db-body" style={{ maxWidth: 640 }}>
+
+          {/* Avatar section */}
+          <div className="card" style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 0 }}>
+            <div style={{ width: 72, height: 72, borderRadius: "50%", background: "#1f3a61", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 700, flexShrink: 0 }}>
+              AC
+            </div>
+            <div>
+              <p style={{ margin: "0 0 2px", fontWeight: 700, fontSize: 18, color: "#1f3a61" }}>{name}</p>
+              <p style={{ margin: "0 0 10px", color: "#6b7280", fontSize: 13 }}>Patient · Nervana AI Member</p>
+              <button style={{ background: "#f1f5f9", color: "#1f3a61", fontSize: 13, padding: "6px 14px" }}>
+                Change Photo
+              </button>
+            </div>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSave} className="card" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#1f3a61" }}>Personal Information</h3>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              <div>
+                <label style={{ display: "block", fontSize: 13, color: "#374151", marginBottom: 6 }}>Full Name</label>
+                <input value={name} onChange={(e) => setName(e.target.value)} style={{ width: "100%" }} />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: 13, color: "#374151", marginBottom: 6 }}>Date of Birth</label>
+                <input type="date" value={dob} onChange={(e) => setDob(e.target.value)} style={{ width: "100%" }} />
+              </div>
+            </div>
+
+            <div>
+              <label style={{ display: "block", fontSize: 13, color: "#374151", marginBottom: 6 }}>Phone</label>
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} style={{ width: "100%" }} />
+            </div>
+
+            <div>
+              <label style={{ display: "block", fontSize: 13, color: "#374151", marginBottom: 6 }}>Primary Health Goal</label>
+              <textarea
+                value={goal}
+                onChange={(e) => setGoal(e.target.value)}
+                style={{ width: "100%", minHeight: 80, resize: "vertical", fontFamily: "inherit", fontSize: 14, padding: "10px 12px", borderRadius: 10, border: "1px solid #e5e7eb" }}
+              />
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <button type="submit" style={{ background: "#1f3a61", color: "#fff", padding: "10px 24px", borderRadius: 10 }}>
+                Save Changes
+              </button>
+              {saved && <span style={{ color: "#16a34a", fontSize: 14 }}>✓ Saved successfully</span>}
+            </div>
+          </form>
+
+          {/* Care team */}
+          <div className="card">
+            <h3 style={{ margin: "0 0 14px", fontSize: 16, color: "#1f3a61" }}>Care Team</h3>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 16px", background: "#f8fafc", borderRadius: 12, border: "1px solid #e5e7eb" }}>
+              <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#38B2AC", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>AT</div>
+              <div>
+                <p style={{ margin: 0, fontWeight: 600, color: "#1f3a61" }}>Dr. Aris Thorne</p>
+                <p style={{ margin: 0, fontSize: 13, color: "#6b7280" }}>Lead Facilitator · Brain Health Specialist</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
