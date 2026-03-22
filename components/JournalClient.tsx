@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 type JournalEntry = {
   id: number;
@@ -276,6 +277,7 @@ export default function JournalClient() {
           </div>
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

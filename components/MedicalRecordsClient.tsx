@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 export default function MedicalRecordsClient() {
 
@@ -247,6 +248,7 @@ export default function MedicalRecordsClient() {
           </div>
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

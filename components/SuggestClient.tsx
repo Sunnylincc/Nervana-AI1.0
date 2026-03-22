@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 const settingsIconSvg = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -183,6 +184,7 @@ export default function SuggestClient() {
           </div>
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

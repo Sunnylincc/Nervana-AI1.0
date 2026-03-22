@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 const questions = [
   { id: 1, text: "What do my recent lab results mean for my brain health?", checked: true },
@@ -278,6 +279,7 @@ export default function DoctorPrepClient() {
 
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 type Term = {
   term: string;
@@ -505,6 +506,7 @@ export default function HealthDictionaryClient() {
 
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

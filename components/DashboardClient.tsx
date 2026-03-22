@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 type MetricCard = {
   icon: string;
@@ -292,6 +293,7 @@ export default function DashboardClient() {
           </div>
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 export default function ProfileClient() {
   const [name, setName] = useState("Alex Chen");
@@ -127,6 +128,7 @@ export default function ProfileClient() {
 
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

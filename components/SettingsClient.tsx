@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabaseClient";
 import { useRouter } from "next/navigation";
+import FloatingChat from "@/components/FloatingChat";
 
 function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
   return (
@@ -151,6 +152,7 @@ export default function SettingsClient() {
 
         </div>
       </div>
+      <FloatingChat />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FloatingChat from "@/components/FloatingChat";
 
 function PathwayCircle({ percent }: { percent: number }) {
   const size = 140;
@@ -97,7 +98,6 @@ export default function HealthPathwayClient() {
               <input type="text" placeholder="Search insights..." className="mr-search-input" />
             </div>
             <button className="mr-icon-btn">🔔</button>
-            <button className="mr-icon-btn">❓</button>
           </div>
         </header>
 
@@ -245,6 +245,7 @@ export default function HealthPathwayClient() {
 
       {/* FAB */}
       <button className="hp-fab">+</button>
+      <FloatingChat />
     </div>
   );
 }
