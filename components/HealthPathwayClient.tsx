@@ -1,9 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-
-type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
 
 function PathwayCircle({ percent }: { percent: number }) {
   const size = 140;
@@ -36,8 +33,6 @@ function PathwayCircle({ percent }: { percent: number }) {
 }
 
 export default function HealthPathwayClient() {
-  const [activeTab, setActiveTab] = useState<Tab>("pathway");
-
   return (
     <div className="layout">
       {/* Sidebar */}
@@ -82,15 +77,10 @@ export default function HealthPathwayClient() {
           <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
             <h2 className="hp-page-title">Health<br />Pathway</h2>
             <nav className="mr-tabs">
-              {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
-                <button
-                  key={tab}
-                  className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
-                </button>
-              ))}
+              <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
+              <Link className="mr-tab" href="/medical-records">ANALYSIS</Link>
+              <Link className="mr-tab mr-tab--active" href="/health-pathway">PATHWAY</Link>
+              <Link className="mr-tab" href="/doctor-prep">DOCTOR TOOL</Link>
             </nav>
           </div>
           <div className="mr-topbar-actions">

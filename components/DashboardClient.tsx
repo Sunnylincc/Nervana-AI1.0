@@ -1,9 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-
-type Tab = "overview" | "analysis" | "pathway" | "doctor-tool";
 
 type MetricCard = {
   icon: string;
@@ -158,7 +155,6 @@ function CircleScore({
 }
 
 export default function DashboardClient() {
-  const [activeTab, setActiveTab] = useState<Tab>("overview");
 
   return (
     <div className="layout">
@@ -202,15 +198,10 @@ export default function DashboardClient() {
         {/* Top Bar */}
         <header className="mr-topbar">
           <nav className="mr-tabs">
-            {(["overview", "analysis", "pathway", "doctor-tool"] as Tab[]).map((tab) => (
-              <button
-                key={tab}
-                className={`mr-tab ${activeTab === tab ? "mr-tab--active" : ""}`}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab === "doctor-tool" ? "DOCTOR TOOL" : tab.toUpperCase()}
-              </button>
-            ))}
+            <Link className="mr-tab mr-tab--active" href="/dashboard">OVERVIEW</Link>
+            <Link className="mr-tab" href="/medical-records">ANALYSIS</Link>
+            <Link className="mr-tab" href="/health-pathway">PATHWAY</Link>
+            <Link className="mr-tab" href="/doctor-prep">DOCTOR TOOL</Link>
           </nav>
           <div className="mr-topbar-actions">
             <div className="mr-search">

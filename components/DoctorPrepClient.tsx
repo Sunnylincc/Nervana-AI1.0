@@ -54,10 +54,12 @@ export default function DoctorPrepClient() {
 
       <div className="mr-content-area">
         <header className="mr-topbar">
-          <div style={{ padding: "0 4px" }}>
-            <h2 style={{ margin: 0, fontSize: 20, color: "#1f3a61" }}>Doctor Prep</h2>
-            <p style={{ margin: 0, fontSize: 13, color: "#6b7280" }}>Prepare for your next appointment</p>
-          </div>
+          <nav className="mr-tabs">
+            <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
+            <Link className="mr-tab" href="/medical-records">ANALYSIS</Link>
+            <Link className="mr-tab" href="/health-pathway">PATHWAY</Link>
+            <Link className="mr-tab mr-tab--active" href="/doctor-prep">DOCTOR TOOL</Link>
+          </nav>
           <div className="mr-topbar-actions">
             <button className="mr-icon-btn">🔔</button>
             <div className="mr-avatar">N</div>
