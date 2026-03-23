@@ -86,15 +86,12 @@ export default function HealthPathwayClient() {
       <div className="hp-content-area">
         {/* Top Bar */}
         <header className="mr-topbar">
-          <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
-            <h2 className="hp-page-title">Health<br />Pathway</h2>
-            <nav className="mr-tabs">
-              <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
-              <Link className="mr-tab" href="/medical-records">ANALYSIS</Link>
-              <Link className="mr-tab mr-tab--active" href="/health-pathway">PATHWAY</Link>
-              <Link className="mr-tab" href="/doctor-prep">CLINICIAN VIEW</Link>
-            </nav>
-          </div>
+          <nav className="mr-tabs">
+            <Link className="mr-tab" href="/dashboard">OVERVIEW</Link>
+            <Link className="mr-tab" href="/medical-records">ANALYSIS</Link>
+            <Link className="mr-tab mr-tab--active" href="/health-pathway">PATHWAY</Link>
+            <Link className="mr-tab" href="/doctor-prep">CLINICIAN VIEW</Link>
+          </nav>
           <div className="mr-topbar-actions">
             <div className="mr-search">
               <span className="mr-search-icon">🔍</span>
