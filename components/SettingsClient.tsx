@@ -40,6 +40,8 @@ export default function SettingsClient() {
   const [fontSize, setFontSize] = useState("16px");
   const [suggestion, setSuggestion] = useState("");
   const [suggestionSent, setSuggestionSent] = useState(false);
+  const [openaiKey, setOpenaiKey] = useState("");
+  const [openaiKeySaved, setOpenaiKeySaved] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("nervana-font-size");
@@ -47,7 +49,15 @@ export default function SettingsClient() {
       setFontSize(saved);
       document.documentElement.style.fontSize = saved;
     }
+    const savedKey = localStorage.getItem("nervana-openai-key");
+    if (savedKey) setOpenaiKey(savedKey);
   }, []);
+
+  function handleSaveOpenaiKey() {
+    localStorage.setItem("nervana-openai-key", openaiKey.trim());
+    setOpenaiKeySaved(true);
+    setTimeout(() => setOpenaiKeySaved(false), 3000);
+  }
 
   function handleFontSize(size: string) {
     setFontSize(size);
@@ -206,6 +216,31 @@ export default function SettingsClient() {
               </button>
               {suggestionSent && (
                 <span style={{ fontSize: 13, color: "#16a34a", fontWeight: 600 }}>Thank you! Your suggestion has been received.</span>
+              )}
+            </div>
+          </div>
+
+          {/* API Keys */}
+          <div className="card">
+            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#1f3a61" }}>API Keys</h3>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#6b7280" }}>Your keys are stored locally on this device and never sent to our servers.</p>
+            <p style={{ margin: "0 0 8px", fontWeight: 600, fontSize: 14, color: "#1f3a61" }}>OpenAI API Key</p>
+            <input
+              type="password"
+              value={openaiKey}
+              onChange={(e) => setOpenaiKey(e.target.value)}
+              placeholder="sk-..."
+              style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #e5e7eb", fontSize: 14, color: "#374151", fontFamily: "inherit", boxSizing: "border-box" }}
+            />
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10 }}>
+              <button
+                onClick={handleSaveOpenaiKey}
+                style={{ background: "#1A365D", color: "#fff", padding: "10px 20px", borderRadius: 10, fontWeight: 600, fontSize: 13, border: "none", cursor: "pointer" }}
+              >
+                Save Key
+              </button>
+              {openaiKeySaved && (
+                <span style={{ fontSize: 13, color: "#16a34a", fontWeight: 600 }}>Key saved!</span>
               )}
             </div>
           </div>

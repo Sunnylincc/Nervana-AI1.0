@@ -701,10 +701,54 @@ button {
   cursor: pointer;
 }
 
+.hp-agent-messages {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 4px 0;
+}
+
+.hp-agent-msg {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hp-agent-msg--user {
+  background: var(--primary);
+  color: #fff;
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.hp-agent-msg--assistant {
+  background: #f1f5f9;
+  color: var(--text);
+  align-self: flex-start;
+  max-width: 90%;
+}
+
+.hp-agent-msg--loading {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.hp-agent-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin: 4px 0 8px;
+}
+
 .hp-fab {
   width: 56px; height: 56px; border-radius: 50%;
   background: var(--primary); color: #fff; border: none;
-  font-size: 28px; font-weight: 300; cursor: pointer;
+  cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 16px rgba(26, 54, 93, 0.3);
 }

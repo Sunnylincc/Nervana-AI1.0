@@ -33,11 +33,47 @@ function PathwayCircle({ percent }: { percent: number }) {
   );
 }
 
+type Message = { role: "user" | "assistant"; content: string };
+
 export default function HealthPathwayClient() {
   const [agentOpen, setAgentOpen] = useState(false);
   const [selectedModel, setSelectedModel] = useState("Claude Sonnet");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [agentInput, setAgentInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [agentError, setAgentError] = useState("");
 
   const modelOptions = ["Claude Sonnet", "OpenAI GPT-4o", "OpenAI GPT-4.1 mini"];
+
+  async function sendMessage() {
+    const text = agentInput.trim();
+    if (!text || loading) return;
+
+    const newMessages: Message[] = [...messages, { role: "user", content: text }];
+    setMessages(newMessages);
+    setAgentInput("");
+    setLoading(true);
+    setAgentError("");
+
+    try {
+      const openaiKey = typeof window !== "undefined" ? localStorage.getItem("nervana-openai-key") ?? "" : "";
+      const res = await fetch("/api/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: selectedModel, messages: newMessages, openaiKey }),
+      });
+      const data = await res.json() as { content?: string; error?: string };
+      if (!res.ok || data.error) {
+        setAgentError(data.error ?? "Request failed");
+      } else {
+        setMessages([...newMessages, { role: "assistant", content: data.content ?? "" }]);
+      }
+    } catch {
+      setAgentError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="layout">
@@ -278,16 +314,34 @@ export default function HealthPathwayClient() {
               </select>
             </label>
 
-            <div className="hp-agent-note">
-              Current model: <strong>{selectedModel}</strong>
-            </div>
+            {messages.length > 0 && (
+              <div className="hp-agent-messages">
+                {messages.map((msg, i) => (
+                  <div key={i} className={`hp-agent-msg hp-agent-msg--${msg.role}`}>
+                    {msg.content}
+                  </div>
+                ))}
+                {loading && <div className="hp-agent-msg hp-agent-msg--assistant hp-agent-msg--loading">…</div>}
+              </div>
+            )}
+
+            {agentError && <p className="hp-agent-error">{agentError}</p>}
+
             <textarea
               className="hp-agent-input"
               placeholder="Ask the agent to summarize today’s priorities..."
-              rows={4}
+              rows={3}
+              value={agentInput}
+              onChange={(e) => setAgentInput(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void sendMessage(); } }}
             />
-            <button type="button" className="hp-agent-send">
-              Send
+            <button
+              type="button"
+              className="hp-agent-send"
+              onClick={() => void sendMessage()}
+              disabled={loading || !agentInput.trim()}
+            >
+              {loading ? "Sending…" : "Send"}
             </button>
           </div>
         ) : null}
@@ -298,7 +352,9 @@ export default function HealthPathwayClient() {
           onClick={() => setAgentOpen((current) => !current)}
           aria-label="Open AI Agent"
         >
-          {agentOpen ? "×" : "+"}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z"/>
+          </svg>
         </button>
       </div>
     </div>
