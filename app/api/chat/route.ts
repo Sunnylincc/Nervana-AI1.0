@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
-
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const ALLOWED_MODELS = new Set(["gpt-4o-mini", "gpt-4o"]);
