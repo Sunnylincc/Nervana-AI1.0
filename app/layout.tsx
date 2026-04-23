@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import AIAgent from "@/components/AIAgent";
 
 export const metadata: Metadata = {
   title: "Nervana AI",
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <AIAgent />
+      </body>
     </html>
   );
 }
