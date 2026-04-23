@@ -689,6 +689,54 @@ button {
   color: var(--muted);
 }
 
+.hp-agent-messages {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px;
+  background: #f6f8fb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.hp-agent-message {
+  max-width: 85%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.hp-agent-message--user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+
+.hp-agent-message--assistant {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 2px;
+}
+
+.hp-agent-message--typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.hp-agent-send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .hp-agent-send {
   width: 100%;
   margin-top: 10px;
