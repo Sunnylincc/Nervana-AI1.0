@@ -3,14 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
-const MODEL_OPTIONS = ["Claude Sonnet", "OpenAI GPT-4o", "OpenAI GPT-4.1 mini"];
+const MODEL_OPTIONS = ["gpt-4o-mini", "gpt-4o"];
 
 type Message = { role: "user" | "assistant"; content: string };
 
 export default function AIAgent() {
   const pathname = usePathname();
   const [agentOpen, setAgentOpen] = useState(false);
-  const [selectedModel, setSelectedModel] = useState("Claude Sonnet");
+  const [selectedModel, setSelectedModel] = useState("gpt-4o-mini");
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [sending, setSending] = useState(false);

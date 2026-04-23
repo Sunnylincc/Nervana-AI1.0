@@ -4,10 +4,8 @@ export const runtime = "edge";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
-const OPENAI_MODEL_MAP: Record<string, string> = {
-  "OpenAI GPT-4o": "gpt-4o",
-  "OpenAI GPT-4.1 mini": "gpt-4.1-mini",
-};
+const ALLOWED_MODELS = new Set(["gpt-4o-mini", "gpt-4o"]);
+const DEFAULT_MODEL = "gpt-4o-mini";
 
 const SYSTEM_PROMPT =
   "You are Nervana AI's Health Copilot, a concise and supportive assistant that helps users understand their health data, pathway, and daily habits. Keep answers clear, specific, and practical. You are not a doctor and should remind users to consult a clinician for medical decisions.";
@@ -24,13 +22,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No message received." }, { status: 400 });
   }
 
-  const openaiModel = model ? OPENAI_MODEL_MAP[model] : undefined;
-
-  if (!openaiModel) {
-    return NextResponse.json({
-      reply: `${model ?? "This model"} is not configured yet. Please select an OpenAI model.`,
-    });
-  }
+  const openaiModel =
+    model && ALLOWED_MODELS.has(model) ? model : DEFAULT_MODEL;
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
